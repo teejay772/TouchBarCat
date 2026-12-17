@@ -13,16 +13,21 @@
 
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-  // The strip: below everything else on the page, the width of the page's content.
-  const strip = document.createElement('div');
-  strip.className = 'tbcat';
-  strip.style.cssText = `max-width:904px;margin:48px auto 0;height:${H * SCALE}px`;
+  // The strip: in a <div class="tbcat"></div> if the page has one, so the page decides where
+  // the cat lives; otherwise below everything else, the width of the page's content.
+  const placed = document.querySelector('.tbcat');
+  const strip = placed || document.createElement('div');
+  if (placed) strip.style.height = `${H * SCALE}px`;
+  else {
+    strip.className = 'tbcat';
+    strip.style.cssText = `max-width:904px;margin:48px auto 0;height:${H * SCALE}px`;
+  }
   const canvas = document.createElement('canvas');
   canvas.setAttribute('role', 'img');
   canvas.setAttribute('aria-label', 'A small pixel cat. Click and hold it to make it purr.');
   canvas.style.cssText = 'display:block;width:100%;height:100%;touch-action:pan-y';
   strip.appendChild(canvas);
-  document.body.appendChild(strip);
+  if (!placed) document.body.appendChild(strip);
   const style = document.createElement('style');
   style.textContent = '@media print{.tbcat{display:none}}';
   document.head.appendChild(style);
