@@ -88,6 +88,15 @@ build/TouchBarCat.app/Contents/MacOS/TouchBarCat --whoop-selftest bar.png
 build/TouchBarCat.app/Contents/MacOS/TouchBarCat --desktop-selftest desktop.png
 ```
 
+## On the web
+
+The same cat can live on a website or a GitHub profile. `./web/build.sh` builds both from the app's pixel art:
+
+- **`web/out/touchbar-cat.svg`:** an animated strip for a GitHub profile README. GitHub allows no scripts there, so it's a 28-second CSS loop: the cat waddles in, sits, grooms, naps and waddles off. Add it with `<img src="touchbar-cat.svg" width="100%">`.
+- **`web/out/cat.js`:** an interactive cat for a website, with the same behavior as the app. It walks along the bottom of the page, and you click and hold it to make it purr. Add it with `<script src="cat.js" defer></script>`.
+
+Both sit still for visitors who prefer reduced motion. To change how they look or behave, edit `web/make_svg.py` and `web/cat.template.js`.
+
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
