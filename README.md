@@ -1,0 +1,93 @@
+# 🐈 Touch Bar Cat
+
+A chonky, bubbly pixel cat that lives on your MacBook Pro's Touch Bar, or walks along the top of your Dock on Macs without one. When it isn't doing anything else, it grooms itself. It naps, hops, chases your finger and purrs (with sound) when you hold it.
+
+It can also show your **WHOOP** day next to the cat: a step ring toward your daily goal, steps, recovery, sleep and strain.
+
+![The cat's animation frames: walking, sitting, blinking, purring, grooming, sleeping, and a heart](docs/sprites.png)
+
+## On the Touch Bar
+
+![Touch Bar strip: step ring, 5,214 steps, 44% recovery, 7h 36m sleep, 5.3 strain, and the cat](docs/touchbar.png)
+
+When you reach your step goal, the ring turns green with a ✓ and the cat celebrates with a hop and a heart:
+
+![Touch Bar strip with the step goal reached](docs/touchbar-goal.png)
+
+- **Tap the cat** and it purrs (it vibrates, says "prr" and sends up hearts). **Tap anywhere else** and it chases your finger.
+- The cat stays on the Touch Bar whichever app you're in. Press ✕ to hide it, and 🐈 in the Control Strip to bring it back.
+
+## On Macs without a Touch Bar
+
+The cat walks along the top edge of the Dock, a little bigger, on every desktop. Click it to make it purr. Clicks anywhere else go to whatever is underneath. The WHOOP numbers go in the menu bar:
+
+![Menu bar summary in light and dark mode, and the cat over a light and a dark wallpaper](docs/desktop.png)
+
+## Install
+
+1. Download `TouchBarCat.zip` from [Releases](../../releases), unzip it and drag **TouchBarCat** into **Applications**.
+2. Open it. The app isn't signed by Apple, so macOS blocks it the first time: open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
+3. Click **🐈** in the menu bar for everything else: WHOOP, step goal, purr sound, Open at Login and Quit.
+
+Needs macOS 12 or later. Open at Login needs macOS 13 or later.
+
+### Build it yourself
+
+You only need Apple's Command Line Tools (`xcode-select --install`), not Xcode:
+
+```bash
+./build.sh
+open build/TouchBarCat.app
+```
+
+## Connect WHOOP (optional)
+
+Each person uses their own free WHOOP developer app, so your data only ever travels between your Mac and WHOOP.
+
+1. Go to [developer.whoop.com](https://developer.whoop.com), sign in with your WHOOP account and create a **Team**, then an **App**.
+2. Fill in the app:
+   - **Scopes:** `read:recovery`, `read:cycles`, `read:sleep`
+   - **Redirect URL:** `http://localhost:8787/callback` (exactly this)
+   - **Privacy policy URL:** WHOOP requires one. Any page you own will do, since only you use the app.
+3. In Touch Bar Cat, click **🐈 → Connect WHOOP…**, paste the app's **Client ID** and **Client Secret**, and approve access in the browser page that opens.
+
+The numbers refresh every 5 minutes. Set your goal with **🐈 → Step Goal…** (7,500 by default).
+
+**Privacy:** the Client ID, Client Secret and login token are kept in your Mac's Keychain. The app talks only to WHOOP's API, and while you log in, it listens for WHOOP's reply on `localhost:8787`, reachable only from your own Mac. **Disconnect WHOOP** also revokes the app's access on WHOOP's side.
+
+## Good to know
+
+- **The Touch Bar part uses private macOS features.** macOS has no public way to keep something on the Touch Bar across all apps, so this app uses the same hidden methods as other Touch Bar utilities. A future macOS update could break that part. The app keeps running, and the cat can still walk above the Dock.
+- **Something not working?** Start the app from Terminal to see what it's doing:
+  ```bash
+  /Applications/TouchBarCat.app/Contents/MacOS/TouchBarCat
+  ```
+- Not affiliated with or endorsed by WHOOP.
+
+## How it's built
+
+A small AppKit menu bar app in Swift, with no Xcode project and no dependencies.
+
+| File | What it does |
+|---|---|
+| `Sources/Cat.swift` | The cat's personality: what it does next, hops, hearts, purring, chasing |
+| `Sources/Sprites.swift` | The pixel art, drawn as letter grids |
+| `Sources/CatView.swift` | Draws the cat, the step ring and the WHOOP numbers; handles touches and clicks |
+| `Sources/TouchBarController.swift` | Puts the cat on the Touch Bar for every app (private APIs) |
+| `Sources/DockCat.swift` | The see-through window above the Dock |
+| `Sources/MenuBarSummary.swift` | The WHOOP numbers in the menu bar |
+| `Sources/PurrSound.swift` | A purr made from filtered noise, generated as it plays |
+| `Sources/Whoop.swift`, `WhoopLogin.swift`, `Keychain.swift` | WHOOP login (OAuth), data and Keychain storage |
+| `Sources/AppDelegate.swift` | Menus, settings window, animation clock |
+
+Self-tests, which draw pictures instead of opening the app:
+
+```bash
+build/TouchBarCat.app/Contents/MacOS/TouchBarCat --snapshot cats.png
+build/TouchBarCat.app/Contents/MacOS/TouchBarCat --whoop-selftest bar.png
+build/TouchBarCat.app/Contents/MacOS/TouchBarCat --desktop-selftest desktop.png
+```
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
