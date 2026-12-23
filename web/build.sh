@@ -21,4 +21,7 @@ js = open("web/cat.template.js").read().replace("__ART__", json.dumps(art, separ
 open("web/out/cat.js", "w").write(js)
 PY
 python3 web/make_svg.py web/out/sprites.json web/out/touchbar-cat.svg
-echo "Built web/out/cat.js and web/out/touchbar-cat.svg"
+# The README's own pictures
+python3 web/make_logo.py web/out/sprites.json docs/logo.svg
+cp web/out/touchbar-cat.svg docs/cat-strip.svg
+echo "Built web/out/cat.js, web/out/touchbar-cat.svg and the README pictures in docs/"

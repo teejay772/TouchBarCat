@@ -1,8 +1,31 @@
-# 🐈 Touch Bar Cat
+<div align="center">
 
-A chonky, bubbly pixel cat that lives on your MacBook Pro's Touch Bar, or walks along the top of your Dock on Macs without one. When it isn't doing anything else, it grooms itself. It naps, hops, chases your finger and purrs (with sound) when you hold it.
+<a href="../../releases/latest"><img src="docs/logo.svg" width="200" alt="Touch Bar Cat logo: a chonky orange pixel cat with a heart"></a>
 
-It can also show your **WHOOP** day next to the cat: a step ring toward your daily goal, steps, recovery, sleep and strain.
+<h1>🐈 Touch Bar Cat</h1>
+
+<h3><em>A chonky pixel cat that grooms, naps and purrs on your Mac.</em></h3>
+
+<a href="../../releases/latest"><img src="https://img.shields.io/badge/release-v1.6-1F6F8B" alt="Release v1.6"></a> <a href="#install"><img src="https://img.shields.io/badge/macOS-12%2B-444444?logo=apple&logoColor=white" alt="macOS 12 or later"></a> <a href="#how-its-built"><img src="https://img.shields.io/badge/Swift-AppKit-F05138?logo=swift&logoColor=white" alt="Swift and AppKit"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3DA639" alt="MIT license"></a>
+
+<strong><a href="#install">Install</a></strong> · <a href="#connect-whoop-optional">WHOOP</a> · <a href="#on-the-web">Web</a> · <a href="#how-its-built">How it's built</a>
+
+<a href="https://teejay772.github.io" title="Pet me on the website 🐾"><img src="docs/cat-strip.svg" width="100%" alt="The cat walks by, sits, grooms itself, naps and walks on"></a>
+
+</div>
+
+Touch Bar Cat is a small Mac app with one job: keeping you company. The cat lives on your MacBook Pro's Touch Bar, or walks along the top of your Dock on Macs without one. It hops, naps, chases your finger and purrs out loud when you hold it. Whenever it has nothing else to do, it grooms itself.
+
+It can also show your **WHOOP** day: a step ring toward your daily goal, steps, recovery, sleep and strain.
+
+## Choose your cat
+
+| What you have | Where the cat lives | What it does there |
+|---|---|---|
+| A MacBook Pro with a Touch Bar | [On the Touch Bar](#on-the-touch-bar) | Stays there in every app, purrs when you hold it and chases your finger |
+| Any other Mac | [Above the Dock](#on-macs-without-a-touch-bar) | Walks along the Dock on every desktop and purrs when you click it |
+| A WHOOP band | [Next to the cat](#connect-whoop-optional) | Fills a step ring and shows recovery, sleep and strain |
+| A website or GitHub profile | [On your page](#on-the-web) | Walks, grooms and naps; on a website, visitors can pet it |
 
 ![The cat's animation frames: walking, sitting, blinking, purring, grooming, sleeping, and a heart](docs/sprites.png)
 
@@ -93,7 +116,7 @@ build/TouchBarCat.app/Contents/MacOS/TouchBarCat --desktop-selftest desktop.png
 The same cat can live on a website or a GitHub profile. `./web/build.sh` builds both from the app's pixel art:
 
 - **`web/out/touchbar-cat.svg`:** an animated strip for a GitHub profile README. GitHub allows no scripts there, so it's a 28-second CSS loop: the cat waddles in, sits, grooms, naps and waddles off. Add it with `<img src="touchbar-cat.svg" width="100%">`.
-- **`web/out/cat.js`:** an interactive cat for a website, with the same behavior as the app. It walks along the bottom of the page, and you click and hold it to make it purr. Add it with `<script src="cat.js" defer></script>`.
+- **`web/out/cat.js`:** an interactive cat for a website, with the same behavior as the app. Click and hold it to make it purr. Add it with `<script src="cat.js" defer></script>`. It walks wherever you put `<div class="tbcat"></div>`, or at the bottom of the page if there isn't one.
 
 Both sit still for visitors who prefer reduced motion. To change how they look or behave, edit `web/make_svg.py` and `web/cat.template.js`.
 
