@@ -8,7 +8,7 @@ APP="build/TouchBarCat.app"
 SOURCES=(Sources/*.swift)
 
 rm -rf build
-mkdir -p "$APP/Contents/MacOS" build/obj
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" build/obj
 
 # Apple Silicon build (always).
 swiftc -O -swift-version 5 -target arm64-apple-macos12.0 "${SOURCES[@]}" -o build/obj/TouchBarCat-arm64
@@ -23,5 +23,6 @@ fi
 
 lipo -create "${BINARIES[@]}" -output "$APP/Contents/MacOS/TouchBarCat"
 cp Info.plist "$APP/Contents/Info.plist"
+cp icon/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 codesign --force --sign - "$APP"
 echo "Built $APP ($(lipo -archs "$APP/Contents/MacOS/TouchBarCat"))"

@@ -6,7 +6,7 @@
 
 <h3><em>A chonky pixel cat that grooms, naps and purrs on your Mac.</em></h3>
 
-<a href="../../releases/latest"><img src="https://img.shields.io/badge/release-v1.6-1F6F8B" alt="Release v1.6"></a> <a href="#install"><img src="https://img.shields.io/badge/macOS-12%2B-444444?logo=apple&logoColor=white" alt="macOS 12 or later"></a> <a href="#how-its-built"><img src="https://img.shields.io/badge/Swift-AppKit-F05138?logo=swift&logoColor=white" alt="Swift and AppKit"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3DA639" alt="MIT license"></a>
+<a href="../../releases/latest"><img src="https://img.shields.io/badge/release-v1.7-1F6F8B" alt="Release v1.7"></a> <a href="#install"><img src="https://img.shields.io/badge/macOS-12%2B-444444?logo=apple&logoColor=white" alt="macOS 12 or later"></a> <a href="#how-its-built"><img src="https://img.shields.io/badge/Swift-AppKit-F05138?logo=swift&logoColor=white" alt="Swift and AppKit"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3DA639" alt="MIT license"></a>
 
 <strong><a href="#install">Install</a></strong> · <a href="#connect-whoop-optional">WHOOP</a> · <a href="#on-the-web">Web</a> · <a href="#how-its-built">How it's built</a>
 
@@ -101,6 +101,7 @@ A small AppKit menu bar app in Swift, with no Xcode project and no dependencies.
 | `Sources/MenuBarSummary.swift` | The WHOOP numbers in the menu bar |
 | `Sources/PurrSound.swift` | A purr made from filtered noise, generated as it plays |
 | `Sources/Whoop.swift`, `WhoopLogin.swift`, `Keychain.swift` | WHOOP login (OAuth), data and Keychain storage |
+| `icon/make_icon.swift` | Turns `docs/logo.svg` into the app icon, `icon/AppIcon.icns` |
 | `Sources/AppDelegate.swift` | Menus, settings window, animation clock |
 
 Self-tests, which draw pictures instead of opening the app:
